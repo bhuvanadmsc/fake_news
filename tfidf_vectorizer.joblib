@@ -1,0 +1,9 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+import joblib
+
+# Recreate and fit the vectorizer
+vectorizer = TfidfVectorizer(max_features=5000)
+vectorizer.fit(cleaned_texts)  # Use your cleaned training data
+
+# Save it again
+joblib.dump(vectorizer, 'tfidf_vectorizer.joblib')
